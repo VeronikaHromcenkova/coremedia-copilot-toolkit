@@ -1,0 +1,89 @@
+project:
+  name: example-react-headless
+  repositoryRoot: .
+  projectType: react-headless
+  coremediaVersion: unknown
+  subworkspaces: []
+
+architecture:
+  frontend:
+    framework: nextjs-react-typescript
+    rendering: hybrid
+    usesReact: true
+    usesFreeMarker: false
+    componentLibrary: storybook-package
+    storybook: true
+  deliveryModel:
+    headlessServer: true
+    blueprintCae: false
+    graphql: true
+    notes: CoreMedia content consumed via GraphQL.
+  backend:
+    language: nodejs-frontend-plus-remote-coremedia-services
+    buildSystem: npm
+    javaEntryPoints: []
+  contentFlow:
+    - browser-path
+    - link-resolution-endpoint
+    - coremedia-content-id
+    - graphql-query
+    - view-dispatch
+    - react-component-render
+
+tooling:
+  packageManager: npm
+  lint:
+    - npm run lint
+  format:
+    - npm run format
+  tests:
+    unit:
+      - npm run test
+      - npm run test:ci
+    integration: []
+    browser: []
+  storybook:
+    enabled: true
+    commands:
+      - npm run storybook
+      - npm run build-storybook
+
+commands:
+  startup:
+    - npm run dev
+  build:
+    - npm run build
+  lint:
+    - npm run lint
+  test:
+    - npm run test
+  browserValidation: []
+
+documentation:
+  coremediaLinks: []
+  projectDocs: []
+  localPdfNotes: []
+
+changeControls:
+  allowedModificationScope:
+    - src/**
+    - docs/**
+  requireBackendReview: true
+  protectGeneratedCode: true
+
+integrations:
+  figma:
+    enabled: true
+    modeSelection: ask-per-project
+  jira:
+    enabled: false
+    connector: none
+    fallback: paste-ticket-content
+  specDriven:
+    enabled: true
+    framework: markdown-template
+  browserAutomation:
+    enabled: true
+    framework: playwright-or-mcp
+
+openQuestions: []

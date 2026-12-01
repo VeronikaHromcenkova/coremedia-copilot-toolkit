@@ -1,0 +1,100 @@
+project:
+  name: prh-service-blueprint-tf-frontend
+  repositoryRoot: /home/veronika/prh-service-blueprint-tf/frontend
+  projectType: freemarker-blueprint
+  coremediaVersion: unresolved
+  subworkspaces:
+    - name: theme
+      path: themes/prh-theme
+      type: coremedia-theme
+    - name: storybook
+      path: storybook
+      type: storybook-workspace
+
+architecture:
+  frontend:
+    framework: coremedia-bricks-themes-freemarker-js-tailwind
+    rendering: server
+    usesReact: false
+    usesFreeMarker: true
+    componentLibrary: bricks-and-theme
+    storybook: true
+  deliveryModel:
+    headlessServer: false
+    blueprintCae: true
+    graphql: false
+    notes: Frontend rendered by CAE and enhanced by JS modules.
+  backend:
+    language: java-upstream
+    buildSystem: pnpm-plus-upstream-maven
+    javaEntryPoints: []
+  contentFlow:
+    - content bean
+    - FreeMarker template variant
+    - generated HTML with data-module hooks
+    - JS module hydration
+
+tooling:
+  packageManager: pnpm
+  lint:
+    - pnpm -r lint
+  format:
+    - pnpm -r prettier
+  tests:
+    unit:
+      - pnpm -r test
+    integration: []
+    browser: []
+  storybook:
+    enabled: true
+    commands:
+      - cd storybook && pnpm storybook
+      - cd storybook && pnpm build-storybook
+
+commands:
+  startup:
+    - cd frontend && nvm use && cd themes/prh-theme && pnpm i && pnpm start
+  build:
+    - cd frontend && pnpm build
+  lint:
+    - cd frontend && pnpm -r lint
+  test:
+    - cd frontend && pnpm -r test
+  browserValidation: []
+
+documentation:
+  coremediaLinks:
+    - https://documentation.coremedia.com/cmcc-13/artifacts/2512.1/manuals/frontend-en.pdf
+  projectDocs:
+    - docs/ai-context/project.md
+    - docs/ai-context/coremedia.md
+    - docs/ai-context/shopware.md
+    - .github/copilot-instructions.md
+  localPdfNotes: []
+
+changeControls:
+  allowedModificationScope:
+    - bricks/**
+    - themes/**
+    - storybook/**
+    - docs/**
+  requireBackendReview: true
+  protectGeneratedCode: true
+
+integrations:
+  figma:
+    enabled: true
+    modeSelection: ask-per-project
+  jira:
+    enabled: false
+    connector: none
+    fallback: paste-ticket-content
+  specDriven:
+    enabled: true
+    framework: openspec
+  browserAutomation:
+    enabled: true
+    framework: mcp-or-project-playwright
+
+openQuestions:
+  - Confirm preferred frontend-only CI-equivalent command sequence for local validation.

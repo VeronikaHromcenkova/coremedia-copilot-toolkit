@@ -1,0 +1,99 @@
+project:
+  name: nobilia-next
+  repositoryRoot: /home/veronika/nobilia-next
+  projectType: react-headless
+  coremediaVersion: unresolved
+  subworkspaces:
+    - name: ui-library
+      path: /home/veronika/storybook-nobilia
+      type: npm-component-library
+
+architecture:
+  frontend:
+    framework: nextjs-15-react-19-typescript
+    rendering: hybrid
+    usesReact: true
+    usesFreeMarker: false
+    componentLibrary: "@arvato-systems-cxm/nobilia-service-storybook-tf"
+    storybook: true
+  deliveryModel:
+    headlessServer: true
+    blueprintCae: false
+    graphql: true
+    notes: Uses GRAPHQL_ENDPOINT and LINK_ENDPOINT from env for local and QA.
+  backend:
+    language: remote-coremedia-services
+    buildSystem: npm
+    javaEntryPoints: []
+  contentFlow:
+    - route-path
+    - LINK_ENDPOINT link resolution
+    - content id
+    - GRAPHQL_ENDPOINT query
+    - view dispatcher by typename and viewtype
+    - React rendering
+
+tooling:
+  packageManager: npm
+  lint:
+    - npm run lint
+  format:
+    - npm run format
+  tests:
+    unit:
+      - npm run test
+      - npm run test:ci
+    integration: []
+    browser: []
+  storybook:
+    enabled: false
+    commands: []
+
+commands:
+  startup:
+    - npm run dev
+  build:
+    - npm run build
+  lint:
+    - npm run lint
+  test:
+    - npm run test
+    - npm run test:ci
+  browserValidation: []
+
+documentation:
+  coremediaLinks:
+    - https://documentation.coremedia.com/cmcc-13/artifacts/2512.1/manuals/headlessserver-en.pdf
+    - https://documentation.coremedia.com/cmcc-13/artifacts/2512.1/manuals/frontend-en.pdf
+  projectDocs:
+    - docs/ai-context/coremedia.md
+    - docs/ai-context/storybook-local-dev.md
+    - .github/workflows/copilot-instructions.md
+  localPdfNotes: []
+
+changeControls:
+  allowedModificationScope:
+    - src/**
+    - scripts/**
+    - docs/**
+  requireBackendReview: true
+  protectGeneratedCode: true
+
+integrations:
+  figma:
+    enabled: true
+    modeSelection: ask-per-project
+  jira:
+    enabled: false
+    connector: none
+    fallback: paste-ticket-content
+  specDriven:
+    enabled: true
+    framework: markdown-template
+  browserAutomation:
+    enabled: true
+    framework: mcp-or-playwright
+
+openQuestions:
+  - CoreMedia version not found in repo metadata.
+  - Browser E2E framework for app-level tests not explicitly configured.

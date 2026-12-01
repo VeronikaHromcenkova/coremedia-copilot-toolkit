@@ -1,0 +1,96 @@
+project:
+  name: storybook-nobilia
+  repositoryRoot: /home/veronika/storybook-nobilia
+  projectType: react-headless
+  coremediaVersion: not-applicable-component-library
+  subworkspaces: []
+
+architecture:
+  frontend:
+    framework: react-typescript-vite-library
+    rendering: client
+    usesReact: true
+    usesFreeMarker: false
+    componentLibrary: self
+    storybook: true
+  deliveryModel:
+    headlessServer: false
+    blueprintCae: false
+    graphql: false
+    notes: UI component package consumed by nobilia-next.
+  backend:
+    language: none
+    buildSystem: npm
+    javaEntryPoints: []
+  contentFlow:
+    - story definitions
+    - react components
+    - storybook preview output
+
+tooling:
+  packageManager: npm
+  lint:
+    - npm run lint
+  format:
+    - npm run format
+  tests:
+    unit:
+      - npm run test
+      - npm run test:ci
+    integration: []
+    browser:
+      - percy via npm run percy:ci
+  storybook:
+    enabled: true
+    commands:
+      - npm run storybook
+      - npm run storybook:noblessa
+      - npm run build-storybook
+
+commands:
+  startup:
+    - npm run storybook
+  build:
+    - npm run build
+    - npm run build-storybook
+  lint:
+    - npm run lint
+  test:
+    - npm run test
+    - npm run test:ci
+  browserValidation:
+    - npm run percy:ci
+
+documentation:
+  coremediaLinks:
+    - https://documentation.coremedia.com/cmcc-13/artifacts/2512.1/manuals/frontend-en.pdf
+  projectDocs:
+    - LOCAL_DEV.md
+    - README.md
+  localPdfNotes: []
+
+changeControls:
+  allowedModificationScope:
+    - src/**
+    - stories/**
+    - .storybook/**
+  requireBackendReview: false
+  protectGeneratedCode: true
+
+integrations:
+  figma:
+    enabled: true
+    modeSelection: ask-per-project
+  jira:
+    enabled: false
+    connector: none
+    fallback: paste-ticket-content
+  specDriven:
+    enabled: true
+    framework: markdown-template
+  browserAutomation:
+    enabled: true
+    framework: playwright-plus-percy
+
+openQuestions:
+  - Decide whether visual diffs are required for every PR or only release paths.

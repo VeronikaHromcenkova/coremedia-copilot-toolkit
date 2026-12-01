@@ -1,0 +1,17 @@
+{
+  "name": "coremedia-copilot-toolkit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable repository-based CoreMedia AI toolkit for VS Code + GitHub Copilot",
+  "bin": {
+    "coremedia-copilot-toolkit": "scripts/init.mjs"
+  },
+  "scripts": {
+    "init": "node scripts/init.mjs init",
+    "validate:json": "node -e \"JSON.parse(require('fs').readFileSync('config/project-config.schema.json','utf8')); console.log('schema ok')\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

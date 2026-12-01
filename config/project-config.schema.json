@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/coremedia-copilot-toolkit/project-config.schema.json",
+  "title": "CoreMedia Copilot Toolkit Project Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "architecture",
+    "tooling",
+    "commands",
+    "documentation",
+    "changeControls",
+    "integrations"
+  ],
+  "properties": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "repositoryRoot", "projectType"],
+      "properties": {
+        "name": { "type": "string" },
+        "repositoryRoot": { "type": "string" },
+        "projectType": {
+          "type": "string",
+          "enum": ["react-headless", "freemarker-blueprint", "hybrid", "unknown"]
+        },
+        "coremediaVersion": { "type": "string" },
+        "subworkspaces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "path", "type"],
+            "properties": {
+              "name": { "type": "string" },
+              "path": { "type": "string" },
+              "type": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["frontend", "deliveryModel", "backend"],
+      "properties": {
+        "frontend": {
+          "type": "object",
+          "properties": {
+            "framework": { "type": "string" },
+            "rendering": { "type": "string", "enum": ["client", "server", "hybrid", "unknown"] },
+            "usesReact": { "type": "boolean" },
+            "usesFreeMarker": { "type": "boolean" },
+            "componentLibrary": { "type": "string" },
+            "storybook": { "type": "boolean" }
+          }
+        },
+        "deliveryModel": {
+          "type": "object",
+          "properties": {
+            "headlessServer": { "type": "boolean" },
+            "blueprintCae": { "type": "boolean" },
+            "graphql": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        },
+        "backend": {
+          "type": "object",
+          "properties": {
+            "language": { "type": "string" },
+            "buildSystem": { "type": "string" },
+            "javaEntryPoints": {
+              "type": "array",
+              "items": { "type": "string" }
+            }
+          }
+        },
+        "contentFlow": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "tooling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "packageManager": { "type": "string" },
+        "lint": { "type": "array", "items": { "type": "string" } },
+        "format": { "type": "array", "items": { "type": "string" } },
+        "tests": {
+          "type": "object",
+          "properties": {
+            "unit": { "type": "array", "items": { "type": "string" } },
+            "integration": { "type": "array", "items": { "type": "string" } },
+            "browser": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "storybook": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "commands": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "startup": { "type": "array", "items": { "type": "string" } },
+        "build": { "type": "array", "items": { "type": "string" } },
+        "lint": { "type": "array", "items": { "type": "string" } },
+        "test": { "type": "array", "items": { "type": "string" } },
+        "browserValidation": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "documentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coremediaLinks": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "projectDocs": { "type": "array", "items": { "type": "string" } },
+        "localPdfNotes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "changeControls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowedModificationScope": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requireBackendReview": { "type": "boolean" },
+        "protectGeneratedCode": { "type": "boolean" }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "figma": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "modeSelection": { "type": "string", "enum": ["ask-per-project", "dev-mode", "design-mode", "unknown"] }
+          }
+        },
+        "jira": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "connector": { "type": "string" },
+            "fallback": { "type": "string" }
+          }
+        },
+        "specDriven": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "framework": { "type": "string", "enum": ["openspec", "project-existing", "markdown-template", "unknown"] }
+          }
+        },
+        "browserAutomation": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "framework": { "type": "string" }
+          }
+        }
+      }
+    },
+    "openQuestions": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

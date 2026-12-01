@@ -1,0 +1,97 @@
+project:
+  name: example-freemarker-blueprint
+  repositoryRoot: .
+  projectType: freemarker-blueprint
+  coremediaVersion: unknown
+  subworkspaces:
+    - name: frontend
+      path: frontend
+      type: coremedia-frontend-workspace
+
+architecture:
+  frontend:
+    framework: freemarker-plus-js
+    rendering: server
+    usesReact: false
+    usesFreeMarker: true
+    componentLibrary: brick-theme-workspace
+    storybook: optional
+  deliveryModel:
+    headlessServer: false
+    blueprintCae: true
+    graphql: false
+    notes: Content rendered via CAE and FreeMarker templates.
+  backend:
+    language: java
+    buildSystem: maven
+    javaEntryPoints: []
+  contentFlow:
+    - coremedia-studio
+    - content-server
+    - cae-content-beans
+    - freemarker-templates
+    - html-output
+    - frontend-js-enhancement
+
+tooling:
+  packageManager: pnpm
+  lint:
+    - pnpm -r lint
+  format:
+    - pnpm -r prettier
+  tests:
+    unit:
+      - pnpm -r test
+      - mvn test
+    integration:
+      - mvn verify
+    browser: []
+  storybook:
+    enabled: true
+    commands:
+      - pnpm --filter storybook storybook
+      - pnpm --filter storybook build-storybook
+
+commands:
+  startup:
+    - cd frontend && nvm use && cd themes/<theme> && pnpm start
+  build:
+    - mvn clean install
+    - cd frontend && pnpm build
+  lint:
+    - cd frontend && pnpm -r lint
+  test:
+    - cd frontend && pnpm -r test
+    - mvn test
+  browserValidation: []
+
+documentation:
+  coremediaLinks: []
+  projectDocs: []
+  localPdfNotes: []
+
+changeControls:
+  allowedModificationScope:
+    - frontend/**
+    - apps/**
+    - shared/**
+  requireBackendReview: true
+  protectGeneratedCode: true
+
+integrations:
+  figma:
+    enabled: true
+    modeSelection: ask-per-project
+  jira:
+    enabled: false
+    connector: none
+    fallback: paste-ticket-content
+  specDriven:
+    enabled: true
+    framework: project-existing
+  browserAutomation:
+    enabled: true
+    framework: playwright-or-mcp
+
+openQuestions:
+  - confirm authoritative backend validation command set with backend team

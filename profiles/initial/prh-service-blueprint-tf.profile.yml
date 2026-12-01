@@ -1,0 +1,121 @@
+project:
+  name: prh-service-blueprint-tf
+  repositoryRoot: /home/veronika/prh-service-blueprint-tf
+  projectType: freemarker-blueprint
+  coremediaVersion: "Blueprint parent 2.0.0; frontend docs reference CMCC11 artifacts"
+  subworkspaces:
+    - name: frontend
+      path: /home/veronika/prh-service-blueprint-tf/frontend
+      type: coremedia-frontend-workspace
+    - name: cae
+      path: /home/veronika/prh-service-blueprint-tf/apps/cae
+      type: java-spring-boot
+    - name: headless-server
+      path: /home/veronika/prh-service-blueprint-tf/apps/headless-server
+      type: java-spring-boot
+
+architecture:
+  frontend:
+    framework: freemarker-plus-javascript-tailwind
+    rendering: server
+    usesReact: false
+    usesFreeMarker: true
+    componentLibrary: brick-theme-workspace
+    storybook: true
+  deliveryModel:
+    headlessServer: true
+    blueprintCae: true
+    graphql: false
+    notes: Frontend docs describe CAE/FreeMarker rendering; headless server module also exists.
+  backend:
+    language: java
+    buildSystem: maven
+    javaEntryPoints:
+      - apps/cae/spring-boot/cae-preview-app/src/main/java/com/coremedia/blueprint/boot/cae/preview/CaePreviewApp.java
+      - apps/cae/spring-boot/cae-live-app/src/main/java/com/coremedia/blueprint/boot/cae/live/CaeLiveApp.java
+      - apps/headless-server/spring-boot/headless-server-app/src/main/java/com/coremedia/blueprint/boot/headlessserver/HeadlessServerApp.java
+  contentFlow:
+    - CoreMedia Studio
+    - Content Server
+    - CAE content beans
+    - FreeMarker templates
+    - HTML output
+    - frontend JS enhancement
+
+tooling:
+  packageManager: mixed-maven-and-pnpm
+  lint:
+    - cd frontend && pnpm -r lint
+  format:
+    - cd frontend && pnpm -r prettier
+  tests:
+    unit:
+      - cd frontend && pnpm -r test
+      - mvn test
+    integration:
+      - mvn verify
+    browser: []
+  storybook:
+    enabled: true
+    commands:
+      - cd frontend/storybook && pnpm storybook
+      - cd frontend/storybook && pnpm build-storybook
+
+commands:
+  startup:
+    - cd frontend && nvm use && cd themes/prh-theme && pnpm i && pnpm start
+    - optional: QA studio login path from frontend/config/env.json
+  build:
+    - mvn clean install
+    - cd frontend && pnpm build
+  lint:
+    - cd frontend && pnpm -r lint
+  test:
+    - cd frontend && pnpm -r test
+    - mvn test
+  browserValidation: []
+
+documentation:
+  coremediaLinks:
+    - https://documentation.coremedia.com/cmcc-13/artifacts/2512.1/manuals/coremedia-en.pdf
+    - https://documentation.coremedia.com/cmcc-13/artifacts/2512.1/manuals/cae-developer-en.pdf
+    - https://documentation.coremedia.com/cmcc-13/artifacts/2512.1/manuals/frontend-en.pdf
+  projectDocs:
+    - README.md
+    - README.Docker.md
+    - frontend/README.adoc
+    - frontend/docs/ai-context/project.md
+    - frontend/docs/ai-context/coremedia.md
+    - frontend/docs/ai-context/shopware.md
+    - frontend/.github/copilot-instructions.md
+    - openspec/config.yaml
+  localPdfNotes: []
+
+changeControls:
+  allowedModificationScope:
+    - frontend/**
+    - apps/**
+    - shared/**
+    - content/**
+  requireBackendReview: true
+  protectGeneratedCode: true
+
+integrations:
+  figma:
+    enabled: true
+    modeSelection: ask-per-project
+  jira:
+    enabled: false
+    connector: none
+    fallback: paste-ticket-content
+  specDriven:
+    enabled: true
+    framework: openspec
+  browserAutomation:
+    enabled: true
+    framework: mcp-or-project-playwright
+
+openQuestions:
+  - Confirm backend team preferred daily Maven validation command set.
+  - Confirm when headless-server is actively used by frontend feature work vs CAE-only flow.
+  - Confirm local full-stack startup prerequisites (DB, Studio connectivity, remote dependencies).
